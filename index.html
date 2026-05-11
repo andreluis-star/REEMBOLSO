@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>PORTOEX · Despesas & Reembolsos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
+:root{
+  --or:#E8540A;--or-d:#c0400a;--or-l:#fff3ee;--or-m:#f4b99a;
+  --bl:#0D1F3C;--bl2:#1A2F55;--bl-l:#e8edf8;--bl-m:#b0c0dc;
+  --gr:#16a34a;--gr-l:#f0fdf4;--gr-m:#86efac;
+  --re:#dc2626;--re-l:#fef2f2;
+  --am:#d97706;--am-l:#fffbeb;--am-m:#fcd34d;
+  --bg:#ffffff;--bg2:#f4f6fa;--bd:#e2e6ee;
+  --t1:#111827;--t2:#4b5563;--t3:#9ca3af;
+  --r:14px;--rs:8px;
+  --sh:0 2px 12px rgba(13,31,60,.08);
+}
+html,body{min-height:100%;background:var(--bg2);}
+body{padding-bottom:80px;}
+
+/* HEADER */
+.hdr{background:var(--bl);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.hdr-logo{display:flex;align-items:center;gap:8px;}
+.hdr-title{color:white;font-size:15px;font-weight:800;letter-spacing:1.5px;}
+.hdr-title span{color:var(--or);}
+.hdr-sub{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.7px;margin-top:1px;}
+.hdr-right{margin-left:auto;display:flex;gap:6px;align-items:center;}
+.hdr-btn{background:rgba(255,255,255,.12);border:none;color:white;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:inherit;white-space:nowrap;}
+.hdr-btn:hover{background:rgba(255,255,255,.22);}
+.hdr-btn.or{background:var(--or);}
+.hdr-btn.or:hover{background:var(--or-d);}
+
+/* TABS */
+.tab-bar{background:var(--bl2);display:flex;gap:2px;padding:6px 14px;overflow-x:auto;scrollbar-width:none;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab{border:none;background:transparent;color:rgba(255,255,255,.5);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;transition:all .15s;}
+.tab:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);}
+.tab.active{background:var(--or);color:white;}
+.tab i{font-size:16px;}
+
+/* MAIN */
+.page{max-width:900px;margin:0 auto;padding:16px;}
+
+/* SUMMARY CARDS */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px;}
+.scard{background:var(--bg);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);border-left:4px solid var(--or);}
+.scard.bl{border-left-color:var(--bl);}
+.scard.gr{border-left-color:var(--gr);}
+.scard.am{border-left-color:var(--am);}
+.scard.re{border-left-color:var(--re);}
+.sc-val{font-size:22px;font-weight:800;color:var(--bl);line-height:1;margin-bottom:3px;}
+.sc-val.or{color:var(--or);}
+.sc-val.gr{color:var(--gr);}
+.sc-val.re{color:var(--re);}
+.sc-key{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.tb-search{flex:1;min-width:160px;position:relative;}
+.tb-search input{width:100%;padding:9px 12px 9px 36px;border:1.5px solid var(--bd);border-radius:var(--rs);font-size:13px;background:var(--bg);outline:none;font-family:inherit;color:var(--t1);}
+.tb-search input:focus{border-color:var(--or);}
+.tb-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:17px;}
+.btn{border:none;border-radius:var(--rs);padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.btn:active{transform:scale(.98);}
+.btn-or{background:var(--or);color:white;}
+.btn-or:hover{background:var(--or-d);}
+.btn-bl{background:var(--bl);color:white;}
+.btn-bl:hover{background:var(--bl2);}
+.btn-gr{background:var(--gr);color:white;}
+.btn-ghost{background:var(--bg);border:1.5px solid var(--bd);color:var(--t2);}
+.btn-ghost:hover{background:var(--bg2);}
+.btn-re{background:var(--re);color:white;}
+.btn-sm{padding:6px 11px;font-size:12px;}
+
+/* LIST */
+.entry-list{display:flex;flex-direction:column;gap:8px;}
+.entry{background:var(--bg);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--bd);display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .15s;}
+.entry:hover{border-color:var(--or-m);box-shadow:0 4px 16px rgba(232,84,10,.1);}
+.entry-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.entry-icon.viagem{background:var(--or-l);color:var(--or);}
+.entry-icon.reembolso{background:var(--bl-l);color:var(--bl);}
+.entry-body{flex:1;min-width:0;}
+.entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+.entry-tipo{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);}
+.entry-desc{font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.entry-meta{font-size:11px;color:var(--t3);display:flex;gap:10px;flex-wrap:wrap;}
+.entry-val{font-size:17px;font-weight:800;color:var(--bl);white-space:nowrap;flex-shrink:0;text-align:right;}
+.entry-val.big{font-size:19px;}
+.entry-actions{display:flex;gap:4px;flex-shrink:0;margin-top:2px;}
+.ico-btn{background:none;border:none;cursor:pointer;color:var(--t3);padding:5px;border-radius:6px;font-size:17px;line-height:1;}
+.ico-btn:hover.del{color:var(--re);background:var(--re-l);}
+.ico-btn:hover.edit{color:var(--bl);background:var(--bl-l);}
+.ico-btn:hover.view{color:var(--or);background:var(--or-l);}
+
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;}
+.st-pendente{background:var(--am-l);color:var(--am);}
+.st-aprovado{background:var(--gr-l);color:var(--gr);}
+.st-rejeitado{background:var(--re-l);color:var(--re);}
+.st-pago{background:#f0fdf4;color:#15803d;}
+
+.has-file{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--or);background:var(--or-l);padding:1px 7px;border-radius:10px;font-weight:600;}
+
+.empty{text-align:center;padding:40px 20px;color:var(--t3);}
+.empty i{font-size:40px;display:block;margin-bottom:10px;opacity:.3;}
+.empty p{font-size:13px;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(10,20,50,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.overlay.center{align-items:center;}
+.modal{background:var(--bg);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:20px 18px 32px;animation:slideUp .22s ease;}
+.overlay.center .modal{border-radius:var(--r);max-height:90vh;animation:fadeIn .18s ease;}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.modal-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.modal-title{font-size:17px;font-weight:800;color:var(--t1);}
+.modal-close{margin-left:auto;background:var(--bg2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:18px;}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-grid.one{grid-template-columns:1fr;}
+.form-grid.three{grid-template-columns:1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field.full{grid-column:1/-1;}
+label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t2);}
+input,select,textarea{padding:10px 12px;border:1.5px solid var(--bd);border-radius:var(--rs);font-size:14px;font-family:inherit;color:var(--t1);background:var(--bg);outline:none;transition:border-color .15s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(232,84,10,.08);}
+textarea{resize:vertical;min-height:64px;}
+input[type="number"]{-moz-appearance:textfield;}
+.inp-money{position:relative;}
+.inp-money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:13px;font-weight:700;}
+.inp-money input{padding-left:28px;}
+
+/* FILE UPLOAD */
+.file-area{border:2px dashed var(--bd);border-radius:var(--rs);padding:16px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg2);position:relative;}
+.file-area:hover,.file-area.dragover{border-color:var(--or);background:var(--or-l);}
+.file-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.file-area i{font-size:28px;color:var(--t3);display:block;margin-bottom:6px;}
+.file-area .fa-txt{font-size:12px;color:var(--t2);line-height:1.5;}
+.file-preview{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--or-l);border:1px solid var(--or-m);border-radius:var(--rs);margin-top:8px;}
+.file-preview img{width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--or-m);}
+.file-preview .fp-icon{width:52px;height:52px;background:var(--or);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;flex-shrink:0;}
+.file-preview .fp-info{flex:1;min-width:0;}
+.file-preview .fp-name{font-size:12px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.file-preview .fp-size{font-size:10px;color:var(--t3);}
+.file-preview .fp-del{background:none;border:none;cursor:pointer;color:var(--re);padding:4px;font-size:16px;}
+
+/* TIPO PILLS */
+.tipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.tipo-pill{border:1.5px solid var(--bd);border-radius:var(--rs);padding:8px 6px;cursor:pointer;text-align:center;font-size:11px;font-weight:700;color:var(--t2);background:var(--bg);transition:all .15s;font-family:inherit;}
+.tipo-pill i{display:block;font-size:20px;margin-bottom:3px;color:var(--t3);}
+.tipo-pill:hover{border-color:var(--or);}
+.tipo-pill.selected{background:var(--or);color:white;border-color:var(--or-d);}
+.tipo-pill.selected i{color:white;}
+
+/* STATUS SELECT */
+.status-row{display:flex;gap:6px;}
+.st-opt{flex:1;border:1.5px solid var(--bd);border-radius:var(--rs);padding:8px 6px;cursor:pointer;text-align:center;font-size:11px;font-weight:700;color:var(--t2);background:var(--bg);transition:all .15s;font-family:inherit;}
+.st-opt:hover{border-color:var(--bl-m);}
+.st-opt.pend.sel{background:var(--am-l);color:var(--am);border-color:var(--am-m);}
+.st-opt.aprov.sel{background:var(--gr-l);color:var(--gr);border-color:var(--gr-m);}
+.st-opt.rejeit.sel{background:var(--re-l);color:var(--re);border-color:#fca5a5;}
+.st-opt.pago.sel{background:#f0fdf4;color:#15803d;border-color:#86efac;}
+
+/* SECTION DIVIDER */
+.sec-div{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);margin:12px 0 8px;display:flex;align-items:center;gap:8px;grid-column:1/-1;}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--bd);}
+
+/* MODAL VIEW */
+.view-section{margin-bottom:14px;}
+.view-section h4{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:8px;}
+.view-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.vf{background:var(--bg2);border-radius:var(--rs);padding:9px 12px;}
+.vf-key{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);margin-bottom:2px;}
+.vf-val{font-size:13px;font-weight:700;color:var(--t1);}
+.vf-val.big{font-size:18px;color:var(--or);}
+.vf.full{grid-column:1/-1;}
+.view-img{width:100%;border-radius:var(--rs);border:1px solid var(--bd);}
+
+/* TOAST */
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--bl);color:white;padding:9px 20px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+.toast.show{opacity:1;}
+.toast.ok{background:var(--gr);}
+.toast.err{background:var(--re);}
+.toast.warn{background:var(--am);}
+
+/* RESPONSIVE */
+@media(max-width:560px){
+  .form-grid{grid-template-columns:1fr;}
+  .form-grid.three{grid-template-columns:1fr 1fr;}
+  .summary{grid-template-columns:1fr 1fr;}
+  .entry-val{font-size:14px;}
+}
+@media print{
+  body{background:white;padding:0;}
+  .hdr,.tab-bar,.toolbar,.entry-actions,.hdr-right{display:none!important;}
+  .overlay{display:none!important;}
+  .page{padding:0;}
+  .entry{box-shadow:none;border:1px solid #ddd;break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logo">
+    <svg width="26" height="20" viewBox="0 0 130 105" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,85 18,85 48,48 30,25" fill="white"/>
+      <polygon points="52,85 70,85 40,48 22,25" fill="white"/>
+      <polygon points="18,10 36,10 78,75 60,75" fill="#E8540A"/>
+      <polygon points="55,75 73,75 130,0 112,0" fill="#E8540A"/>
+    </svg>
+    <div>
+      <div class="hdr-title">PORTO<span>EX</span></div>
+      <div class="hdr-sub">Despesas & Reembolsos</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <button class="hdr-btn" onclick="exportarRelatorio()"><i class="ti ti-file-text"></i> Relatório</button>
+    <button class="hdr-btn" onclick="salvarArquivo()" title="Salvar todos os dados em arquivo .pxd"><i class="ti ti-device-floppy"></i> Salvar</button>
+    <label class="hdr-btn" title="Carregar arquivo .pxd salvo anteriormente" style="cursor:pointer;margin:0;">
+      <i class="ti ti-folder-open"></i> Carregar
+      <input type="file" accept=".pxd,.json" onchange="carregarArquivo(this)" style="display:none;">
+    </label>
+    <button class="hdr-btn or" onclick="abrirNovoModal()"><i class="ti ti-plus"></i> Novo</button>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab active" id="tab-dash" onclick="setTab('dash')"><i class="ti ti-layout-dashboard"></i> Dashboard</button>
+  <button class="tab" id="tab-viagem" onclick="setTab('viagem')"><i class="ti ti-car"></i> Custos de Viagem</button>
+  <button class="tab" id="tab-reembolso" onclick="setTab('reembolso')"><i class="ti ti-receipt-refund"></i> Reembolso</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page">
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="view-dash">
+    <div class="summary" id="summary-cards"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="dash-lists">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;"><i class="ti ti-car" style="font-size:14px;color:var(--or);"></i> Últimas viagens</div>
+        <div id="dash-viagens" class="entry-list"></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;"><i class="ti ti-receipt-refund" style="font-size:14px;color:var(--bl);"></i> Últimos reembolsos</div>
+        <div id="dash-reembolsos" class="entry-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIAGENS ===== -->
+  <div id="view-viagem" style="display:none;">
+    <div class="toolbar">
+      <div class="tb-search"><i class="ti ti-search"></i><input type="text" placeholder="Buscar viagens..." oninput="filtrar('viagem',this.value)"></div>
+      <select id="filter-viagem-status" onchange="filtrar('viagem',document.querySelector('#view-viagem .tb-search input').value)" style="padding:9px 12px;border:1.5px solid var(--bd);border-radius:var(--rs);font-size:13px;font-family:inherit;background:var(--bg);color:var(--t1);outline:none;cursor:pointer;">
+        <option value="">Todos status</option>
+        <option value="pendente">Pendente</option>
+        <option value="aprovado">Aprovado</option>
+        <option value="rejeitado">Rejeitado</option>
+        <option value="pago">Pago</option>
+      </select>
+      <button class="btn btn-or" onclick="abrirNovoModal('viagem')"><i class="ti ti-plus"></i> Nova viagem</button>
+    </div>
+    <div id="list-viagem" class="entry-list"></div>
+  </div>
+
+  <!-- ===== REEMBOLSO ===== -->
+  <div id="view-reembolso" style="display:none;">
+    <div class="toolbar">
+      <div class="tb-search"><i class="ti ti-search"></i><input type="text" placeholder="Buscar reembolsos..." oninput="filtrar('reembolso',this.value)"></div>
+      <select id="filter-reembolso-status" onchange="filtrar('reembolso',document.querySelector('#view-reembolso .tb-search input').value)" style="padding:9px 12px;border:1.5px solid var(--bd);border-radius:var(--rs);font-size:13px;font-family:inherit;background:var(--bg);color:var(--t1);outline:none;cursor:pointer;">
+        <option value="">Todos status</option>
+        <option value="pendente">Pendente</option>
+        <option value="aprovado">Aprovado</option>
+        <option value="rejeitado">Rejeitado</option>
+        <option value="pago">Pago</option>
+      </select>
+      <button class="btn btn-bl" onclick="abrirNovoModal('reembolso')"><i class="ti ti-plus"></i> Novo reembolso</button>
+    </div>
+    <div id="list-reembolso" class="entry-list"></div>
+  </div>
+
+</div>
+
+<!-- ===== MODAL: NOVO / EDITAR ===== -->
+<div class="overlay" id="modal-form-overlay" style="display:none;" onclick="if(event.target===this)fecharModal('modal-form-overlay')">
+  <div class="modal" id="modal-form">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-form-title">Nova despesa</div>
+      <button class="modal-close" onclick="fecharModal('modal-form-overlay')"><i class="ti ti-x"></i></button>
+    </div>
+
+    <!-- TIPO SELECTOR TOP -->
+    <div id="form-tipo-selector" style="display:none;margin-bottom:14px;">
+      <label style="display:block;margin-bottom:8px;">Tipo de processo</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="tipo-pill" id="sel-viagem" onclick="setProcesso('viagem')">
+          <i class="ti ti-car"></i>Custo de Viagem
+        </button>
+        <button type="button" class="tipo-pill" id="sel-reembolso" onclick="setProcesso('reembolso')">
+          <i class="ti ti-receipt-refund"></i>Reembolso
+        </button>
+      </div>
+    </div>
+
+    <!-- FORM VIAGEM -->
+    <div id="form-viagem" style="display:none;">
+      <div class="form-grid">
+        <div class="field">
+          <label>Colaborador *</label>
+          <input type="text" id="v-colaborador" placeholder="Nome completo">
+        </div>
+        <div class="field">
+          <label>Data *</label>
+          <input type="date" id="v-data">
+        </div>
+        <div class="field">
+          <label>Destino *</label>
+          <input type="text" id="v-destino" placeholder="Cidade/local">
+        </div>
+        <div class="field">
+          <label>Valor (R$) *</label>
+          <div class="inp-money"><span>R$</span><input type="number" id="v-valor" placeholder="0,00" step="0.01" min="0"></div>
+        </div>
+        <div class="field full">
+          <label>Tipo de despesa *</label>
+          <div class="tipo-grid" id="v-tipo-grid">
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'combustivel')"><i class="ti ti-gas-station"></i>Combustível</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'pedagio')"><i class="ti ti-road"></i>Pedágio</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'alimentacao')"><i class="ti ti-fork"></i>Alimentação</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'hospedagem')"><i class="ti ti-bed"></i>Hospedagem</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'transporte')"><i class="ti ti-plane"></i>Transporte</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoV(this,'outros')"><i class="ti ti-dots"></i>Outros</button>
+          </div>
+          <input type="hidden" id="v-tipo">
+        </div>
+        <div class="field full">
+          <label>Descrição / Observações</label>
+          <textarea id="v-desc" placeholder="Detalhe a despesa..."></textarea>
+        </div>
+        <div class="field full">
+          <label>Nota fiscal / Comprovante</label>
+          <div class="file-area" id="v-file-area" ondragover="dragOver(event,'v')" ondragleave="dragLeave(event,'v')" ondrop="dropFile(event,'v')">
+            <input type="file" id="v-file-inp" accept="image/*,.pdf" onchange="handleFile(this,'v')">
+            <i class="ti ti-photo-up"></i>
+            <div class="fa-txt">Toque para <strong>tirar foto</strong> ou <strong>selecionar arquivo</strong><br><span style="font-size:11px;color:var(--t3);">JPG, PNG ou PDF</span></div>
+          </div>
+          <div id="v-file-preview" style="display:none;"></div>
+        </div>
+        <div class="field full">
+          <label>Status</label>
+          <div class="status-row" id="v-status-row">
+            <button type="button" class="st-opt pend sel" onclick="selecionarStatus('v','pendente',this)">⏳ Pendente</button>
+            <button type="button" class="st-opt aprov" onclick="selecionarStatus('v','aprovado',this)">✅ Aprovado</button>
+            <button type="button" class="st-opt rejeit" onclick="selecionarStatus('v','rejeitado',this)">❌ Rejeitado</button>
+            <button type="button" class="st-opt pago" onclick="selecionarStatus('v','pago',this)">💰 Pago</button>
+          </div>
+          <input type="hidden" id="v-status" value="pendente">
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <button class="btn btn-or" style="flex:1;" onclick="salvarViagem()"><i class="ti ti-device-floppy"></i> Salvar</button>
+        <button class="btn btn-ghost" onclick="fecharModal('modal-form-overlay')">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- FORM REEMBOLSO -->
+    <div id="form-reembolso" style="display:none;">
+      <div class="form-grid">
+        <div class="field">
+          <label>Colaborador *</label>
+          <input type="text" id="r-colaborador" placeholder="Nome completo">
+        </div>
+        <div class="field">
+          <label>Data da despesa *</label>
+          <input type="date" id="r-data">
+        </div>
+        <div class="field">
+          <label>Departamento</label>
+          <input type="text" id="r-depto" placeholder="Ex: Operações">
+        </div>
+        <div class="field">
+          <label>Valor (R$) *</label>
+          <div class="inp-money"><span>R$</span><input type="number" id="r-valor" placeholder="0,00" step="0.01" min="0"></div>
+        </div>
+        <div class="field full">
+          <label>Tipo de despesa *</label>
+          <div class="tipo-grid" id="r-tipo-grid">
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'material')"><i class="ti ti-pencil"></i>Material</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'alimentacao')"><i class="ti ti-fork"></i>Alimentação</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'transporte')"><i class="ti ti-car"></i>Transporte</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'servicos')"><i class="ti ti-tool"></i>Serviços</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'software')"><i class="ti ti-device-laptop"></i>Software</button>
+            <button type="button" class="tipo-pill" onclick="selecionarTipoR(this,'outros')"><i class="ti ti-dots"></i>Outros</button>
+          </div>
+          <input type="hidden" id="r-tipo">
+        </div>
+        <div class="field full">
+          <label>Descrição / Motivo *</label>
+          <textarea id="r-desc" placeholder="Descreva o motivo do reembolso..."></textarea>
+        </div>
+        <div class="sec-div">Dados para reembolso</div>
+        <div class="field full" style="margin-bottom:0;">
+          <label>Chave PIX</label>
+          <input type="text" id="r-pix" placeholder="CPF, e-mail, telefone ou chave aleatória">
+        </div>
+        <div class="field">
+          <label>Banco</label>
+          <input type="text" id="r-banco" placeholder="Ex: Itaú, Bradesco...">
+        </div>
+        <div class="field">
+          <label>Agência / Conta</label>
+          <input type="text" id="r-agencia" placeholder="0000 / 00000-0">
+        </div>
+        <div class="field full">
+          <label>Nota fiscal / Comprovante</label>
+          <div class="file-area" id="r-file-area" ondragover="dragOver(event,'r')" ondragleave="dragLeave(event,'r')" ondrop="dropFile(event,'r')">
+            <input type="file" id="r-file-inp" accept="image/*,.pdf" onchange="handleFile(this,'r')">
+            <i class="ti ti-photo-up"></i>
+            <div class="fa-txt">Toque para <strong>tirar foto</strong> ou <strong>selecionar arquivo</strong><br><span style="font-size:11px;color:var(--t3);">JPG, PNG ou PDF</span></div>
+          </div>
+          <div id="r-file-preview" style="display:none;"></div>
+        </div>
+        <div class="field full">
+          <label>Status</label>
+          <div class="status-row" id="r-status-row">
+            <button type="button" class="st-opt pend sel" onclick="selecionarStatus('r','pendente',this)">⏳ Pendente</button>
+            <button type="button" class="st-opt aprov" onclick="selecionarStatus('r','aprovado',this)">✅ Aprovado</button>
+            <button type="button" class="st-opt rejeit" onclick="selecionarStatus('r','rejeitado',this)">❌ Rejeitado</button>
+            <button type="button" class="st-opt pago" onclick="selecionarStatus('r','pago',this)">💰 Pago</button>
+          </div>
+          <input type="hidden" id="r-status" value="pendente">
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <button class="btn btn-bl" style="flex:1;" onclick="salvarReembolso()"><i class="ti ti-device-floppy"></i> Salvar</button>
+        <button class="btn btn-ghost" onclick="fecharModal('modal-form-overlay')">Cancelar</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODAL: VISUALIZAR ===== -->
+<div class="overlay center" id="modal-view-overlay" style="display:none;" onclick="if(event.target===this)fecharModal('modal-view-overlay')">
+  <div class="modal" id="modal-view" style="max-width:480px;border-radius:var(--r);">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-view-title">Detalhes</div>
+      <div style="margin-left:auto;display:flex;gap:6px;">
+        <button class="btn btn-ghost btn-sm" id="btn-view-edit" onclick=""><i class="ti ti-edit"></i> Editar</button>
+        <button class="btn btn-ghost btn-sm" onclick="imprimirItem()" title="Exportar PDF / Imprimir"><i class="ti ti-file-type-pdf" style="color:#dc2626;"></i> PDF</button>
+        <button class="modal-close" onclick="fecharModal('modal-view-overlay')"><i class="ti ti-x"></i></button>
+      </div>
+    </div>
+    <div id="modal-view-content"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ─── STATE ─────────────────────────────────────────────────────────────────
+let db = { viagens: [], reembolsos: [] };
+let currentTab = 'dash';
+let editingId = null;
+let editingType = null;
+let tempFiles = { v: null, r: null };
+let viewingItem = null;
+
+// ─── UTILS ──────────────────────────────────────────────────────────────────
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function toast(msg,type,dur){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+(type||'ok')+' show';
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),dur||2400);
+}
+function fmtMoney(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtDate(d){ if(!d)return'—'; try{ const p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }catch(e){return d;} }
+function today(){ return new Date().toISOString().slice(0,10); }
+function fecharModal(id){ document.getElementById(id).style.display='none'; }
+
+const TIPO_VIAGEM_LABELS = {combustivel:'Combustível',pedagio:'Pedágio',alimentacao:'Alimentação',hospedagem:'Hospedagem',transporte:'Transporte',outros:'Outros'};
+const TIPO_REEMB_LABELS = {material:'Material',alimentacao:'Alimentação',transporte:'Transporte',servicos:'Serviços',software:'Software',outros:'Outros'};
+const STATUS_LABELS = {pendente:'Pendente',aprovado:'Aprovado',rejeitado:'Rejeitado',pago:'Pago'};
+
+// ─── TABS ────────────────────────────────────────────────────────────────────
+function setTab(tab){
+  currentTab=tab;
+  ['dash','viagem','reembolso'].forEach(t=>{
+    document.getElementById('tab-'+t).className='tab'+(t===tab?' active':'');
+    document.getElementById('view-'+t).style.display=t===tab?'block':'none';
+  });
+  if(tab==='dash') renderDash();
+  if(tab==='viagem') renderList('viagem');
+  if(tab==='reembolso') renderList('reembolso');
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderDash(){
+  const tv=db.viagens.reduce((a,b)=>a+(+b.valor||0),0);
+  const tr=db.reembolsos.reduce((a,b)=>a+(+b.valor||0),0);
+  const vpend=db.viagens.filter(v=>v.status==='pendente').length;
+  const rpend=db.reembolsos.filter(r=>r.status==='pendente').length;
+
+  document.getElementById('summary-cards').innerHTML=`
+    <div class="scard"><div class="sc-val or">${fmtMoney(tv)}</div><div class="sc-key">Total Viagens</div></div>
+    <div class="scard bl"><div class="sc-val">${fmtMoney(tr)}</div><div class="sc-key">Total Reembolsos</div></div>
+    <div class="scard gr"><div class="sc-val gr">${fmtMoney(tv+tr)}</div><div class="sc-key">Total Geral</div></div>
+    <div class="scard am"><div class="sc-val" style="color:var(--am);">${vpend+rpend}</div><div class="sc-key">Pendentes</div></div>
+  `;
+
+  // last 3 viagens
+  const dv=document.getElementById('dash-viagens');
+  const lv=db.viagens.slice(-3).reverse();
+  dv.innerHTML=lv.length?lv.map(v=>entryHTML(v,'viagem',true)).join(''):'<div class="empty"><i class="ti ti-car-off"></i><p>Nenhuma viagem ainda.</p></div>';
+
+  // last 3 reembolsos
+  const dr=document.getElementById('dash-reembolsos');
+  const lr=db.reembolsos.slice(-3).reverse();
+  dr.innerHTML=lr.length?lr.map(r=>entryHTML(r,'reembolso',true)).join(''):'<div class="empty"><i class="ti ti-receipt-off"></i><p>Nenhum reembolso ainda.</p></div>';
+}
+
+// ─── LIST RENDER ─────────────────────────────────────────────────────────────
+function renderList(type, filter='', statusFilter=''){
+  const items=db[type==='viagem'?'viagens':'reembolsos'];
+  const fl=filter.toLowerCase();
+  const filtered=items.filter(i=>{
+    const matchText=!fl||(i.colaborador||'').toLowerCase().includes(fl)||(i.destino||'').toLowerCase().includes(fl)||(i.desc||'').toLowerCase().includes(fl)||(i.tipo||'').toLowerCase().includes(fl)||(i.depto||'').toLowerCase().includes(fl);
+    const matchStatus=!statusFilter||i.status===statusFilter;
+    return matchText&&matchStatus;
+  });
+  const el=document.getElementById('list-'+type);
+  if(!filtered.length){
+    el.innerHTML=`<div class="empty"><i class="ti ti-search-off"></i><p>Nenhum resultado encontrado.</p></div>`;
+    return;
+  }
+  el.innerHTML=[...filtered].reverse().map(i=>entryHTML(i,type,false)).join('');
+}
+
+function entryHTML(item, type, compact){
+  const isViagem=type==='viagem';
+  const lbl=isViagem?(TIPO_VIAGEM_LABELS[item.tipo]||item.tipo||'—'):(TIPO_REEMB_LABELS[item.tipo]||item.tipo||'—');
+  const stCls='st-'+item.status;
+  const stLbl=STATUS_LABELS[item.status]||item.status;
+  const fileTag=item.arquivo?`<span class="has-file"><i class="ti ti-paperclip" style="font-size:10px;"></i> anexo</span>`:'';
+  const dest=isViagem&&item.destino?`<span><i class="ti ti-map-pin" style="font-size:10px;"></i> ${item.destino}</span>`:'';
+  const depto=!isViagem&&item.depto?`<span><i class="ti ti-building" style="font-size:10px;"></i> ${item.depto}</span>`:'';
+  return `<div class="entry" onclick="verItem('${item.id}','${type}')">
+    <div class="entry-icon ${type}"><i class="ti ti-${isViagem?'car':'receipt-refund'}"></i></div>
+    <div class="entry-body">
+      <div class="entry-top">
+        <span class="entry-tipo">${lbl}</span>
+        <span class="status-badge ${stCls}">${stLbl}</span>
+        ${fileTag}
+      </div>
+      <div class="entry-desc">${item.colaborador||'—'}</div>
+      <div class="entry-meta">
+        <span><i class="ti ti-calendar" style="font-size:10px;"></i> ${fmtDate(item.data)}</span>
+        ${dest}${depto}
+        ${item.desc?`<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px;">${item.desc}</span>`:''}
+      </div>
+    </div>
+    <div>
+      <div class="entry-val big">${fmtMoney(item.valor)}</div>
+      ${!compact?`<div class="entry-actions" onclick="event.stopPropagation()">
+        <button class="ico-btn edit" onclick="editarItem('${item.id}','${type}')" title="Editar"><i class="ti ti-edit"></i></button>
+        <button class="ico-btn del" onclick="deletarItem('${item.id}','${type}')" title="Excluir"><i class="ti ti-trash"></i></button>
+      </div>`:''}
+    </div>
+  </div>`;
+}
+
+function filtrar(type, text){
+  const statusFilter=document.getElementById('filter-'+type+'-status').value;
+  renderList(type, text, statusFilter);
+}
+
+// ─── MODAL FORM ───────────────────────────────────────────────────────────────
+function abrirNovoModal(forceType){
+  editingId=null; editingType=forceType||null;
+  tempFiles={v:null,r:null};
+  resetForms();
+  // date default
+  document.getElementById('v-data').value=today();
+  document.getElementById('r-data').value=today();
+  document.getElementById('v-status').value='pendente';
+  document.getElementById('r-status').value='pendente';
+  resetStatusRow('v','pendente');
+  resetStatusRow('r','pendente');
+
+  if(forceType){
+    document.getElementById('form-tipo-selector').style.display='none';
+    document.getElementById('modal-form-title').textContent=forceType==='viagem'?'Nova despesa de viagem':'Novo pedido de reembolso';
+    document.getElementById('form-'+forceType).style.display='block';
+    document.getElementById('form-'+(forceType==='viagem'?'reembolso':'viagem')).style.display='none';
+  } else {
+    document.getElementById('form-tipo-selector').style.display='block';
+    document.getElementById('form-viagem').style.display='none';
+    document.getElementById('form-reembolso').style.display='none';
+    document.getElementById('modal-form-title').textContent='Nova despesa';
+    document.getElementById('sel-viagem').className='tipo-pill';
+    document.getElementById('sel-reembolso').className='tipo-pill';
+  }
+  document.getElementById('modal-form-overlay').style.display='flex';
+  setTimeout(()=>{
+    const first=document.getElementById(forceType==='viagem'?'v-colaborador':forceType==='reembolso'?'r-colaborador':'modal-form-title');
+    if(first&&first.focus) first.focus();
+  },200);
+}
+
+function setProcesso(type){
+  editingType=type;
+  document.getElementById('form-tipo-selector').style.display='none';
+  document.getElementById('form-viagem').style.display=type==='viagem'?'block':'none';
+  document.getElementById('form-reembolso').style.display=type==='reembolso'?'block':'none';
+  document.getElementById('modal-form-title').textContent=type==='viagem'?'Nova despesa de viagem':'Novo pedido de reembolso';
+  document.getElementById('sel-'+type).className='tipo-pill selected';
+  document.getElementById('sel-'+(type==='viagem'?'reembolso':'viagem')).className='tipo-pill';
+}
+
+function resetForms(){
+  ['v-colaborador','v-destino','v-desc','r-colaborador','r-depto','r-desc','r-pix','r-banco','r-agencia'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  ['v-valor','r-valor'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  ['v-tipo','r-tipo'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  ['v','r'].forEach(p=>{
+    document.querySelectorAll('#'+p+'-tipo-grid .tipo-pill').forEach(b=>b.classList.remove('selected'));
+    document.getElementById(p+'-file-preview').style.display='none';
+    document.getElementById(p+'-file-preview').innerHTML='';
+    document.getElementById(p+'-file-inp').value='';
+  });
+}
+
+function selecionarTipoV(btn,val){
+  document.querySelectorAll('#v-tipo-grid .tipo-pill').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('v-tipo').value=val;
+}
+function selecionarTipoR(btn,val){
+  document.querySelectorAll('#r-tipo-grid .tipo-pill').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('r-tipo').value=val;
+}
+
+function selecionarStatus(pref,val,btn){
+  document.getElementById(pref+'-status').value=val;
+  const map={pendente:'pend',aprovado:'aprov',rejeitado:'rejeit',pago:'pago'};
+  document.querySelectorAll('#'+pref+'-status-row .st-opt').forEach(b=>{
+    b.className='st-opt '+map[b.textContent.trim().toLowerCase().replace(/[^a-z]/g,'').replace('pendente','pend').replace('aprovado','aprov').replace('rejeitado','rejeit').replace('pago','pago')];
+  });
+  btn.classList.add('sel');
+}
+function resetStatusRow(pref,val){
+  const map={pendente:'pend',aprovado:'aprov',rejeitado:'rejeit',pago:'pago'};
+  document.querySelectorAll('#'+pref+'-status-row .st-opt').forEach(b=>b.classList.remove('sel'));
+  const btns=document.querySelectorAll('#'+pref+'-status-row .st-opt');
+  btns.forEach(b=>{
+    const txt=b.textContent.replace(/[^a-záéíóúã]/gi,'').trim().toLowerCase();
+    if(txt.startsWith(val.slice(0,4))) b.classList.add('sel');
+  });
+}
+
+// ─── FILE HANDLING ────────────────────────────────────────────────────────────
+function handleFile(input, pref){
+  const file=input.files[0]; if(!file) return;
+  readFile(file,pref);
+}
+function dragOver(e,pref){ e.preventDefault(); document.getElementById(pref+'-file-area').classList.add('dragover'); }
+function dragLeave(e,pref){ document.getElementById(pref+'-file-area').classList.remove('dragover'); }
+function dropFile(e,pref){ e.preventDefault(); dragLeave(e,pref); const f=e.dataTransfer.files[0]; if(f) readFile(f,pref); }
+
+function readFile(file, pref){
+  if(file.size>10*1024*1024){ toast('Arquivo muito grande (máx. 10MB)','err'); return; }
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const data=e.target.result;
+    tempFiles[pref]={name:file.name,type:file.type,size:file.size,data};
+    showFilePreview(pref,file,data);
+  };
+  reader.readAsDataURL(file);
+}
+
+function showFilePreview(pref, file, data){
+  const prev=document.getElementById(pref+'-file-preview');
+  const isImg=file.type.startsWith('image/');
+  const sizeStr=file.size>1024*1024?(file.size/1024/1024).toFixed(1)+' MB':(file.size/1024).toFixed(0)+' KB';
+  prev.style.display='flex';
+  prev.innerHTML=`<div class="file-preview">
+    ${isImg?`<img src="${data}" alt="preview">`:`<div class="fp-icon"><i class="ti ti-file-type-pdf"></i></div>`}
+    <div class="fp-info">
+      <div class="fp-name">${file.name}</div>
+      <div class="fp-size">${sizeStr}</div>
+    </div>
+    <button class="fp-del" onclick="removerArquivo('${pref}')"><i class="ti ti-x"></i></button>
+  </div>`;
+}
+function removerArquivo(pref){
+  tempFiles[pref]=null;
+  document.getElementById(pref+'-file-preview').style.display='none';
+  document.getElementById(pref+'-file-preview').innerHTML='';
+  document.getElementById(pref+'-file-inp').value='';
+}
+
+// ─── SALVAR ───────────────────────────────────────────────────────────────────
+function salvarViagem(){
+  const colab=document.getElementById('v-colaborador').value.trim();
+  const data=document.getElementById('v-data').value;
+  const destino=document.getElementById('v-destino').value.trim();
+  const valor=document.getElementById('v-valor').value;
+  const tipo=document.getElementById('v-tipo').value;
+  if(!colab||!data||!valor||!tipo){ toast('Preencha os campos obrigatórios (*)','err'); return; }
+  const item={
+    id: editingId&&editingType==='viagem'?editingId:uid(),
+    colaborador:colab, data, destino,
+    valor:parseFloat(valor)||0,
+    tipo, desc:document.getElementById('v-desc').value.trim(),
+    status:document.getElementById('v-status').value,
+    arquivo:tempFiles.v||(editingId?getItem(editingId,'viagem')?.arquivo:null),
+    created:editingId?getItem(editingId,'viagem')?.created:new Date().toISOString(),
+  };
+  if(editingId&&editingType==='viagem'){
+    const idx=db.viagens.findIndex(i=>i.id===editingId);
+    if(idx>=0) db.viagens[idx]=item;
+    toast('Viagem atualizada!','ok');
+  } else {
+    db.viagens.push(item);
+    toast('Despesa de viagem registrada!','ok');
+  }
+  fecharModal('modal-form-overlay');
+  if(currentTab==='viagem') renderList('viagem');
+  if(currentTab==='dash') renderDash();
+}
+
+function salvarReembolso(){
+  const colab=document.getElementById('r-colaborador').value.trim();
+  const data=document.getElementById('r-data').value;
+  const valor=document.getElementById('r-valor').value;
+  const tipo=document.getElementById('r-tipo').value;
+  if(!colab||!data||!valor||!tipo){ toast('Preencha os campos obrigatórios (*)','err'); return; }
+  const item={
+    id: editingId&&editingType==='reembolso'?editingId:uid(),
+    colaborador:colab, data,
+    depto:document.getElementById('r-depto').value.trim(),
+    valor:parseFloat(valor)||0,
+    tipo, desc:document.getElementById('r-desc').value.trim(),
+    pix:document.getElementById('r-pix').value.trim(),
+    banco:document.getElementById('r-banco').value.trim(),
+    agencia:document.getElementById('r-agencia').value.trim(),
+    status:document.getElementById('r-status').value,
+    arquivo:tempFiles.r||(editingId?getItem(editingId,'reembolso')?.arquivo:null),
+    created:editingId?getItem(editingId,'reembolso')?.created:new Date().toISOString(),
+  };
+  if(editingId&&editingType==='reembolso'){
+    const idx=db.reembolsos.findIndex(i=>i.id===editingId);
+    if(idx>=0) db.reembolsos[idx]=item;
+    toast('Reembolso atualizado!','ok');
+  } else {
+    db.reembolsos.push(item);
+    toast('Pedido de reembolso registrado!','ok');
+  }
+  fecharModal('modal-form-overlay');
+  if(currentTab==='reembolso') renderList('reembolso');
+  if(currentTab==='dash') renderDash();
+}
+
+// ─── EDITAR / DELETAR ─────────────────────────────────────────────────────────
+function getItem(id, type){ return db[type==='viagem'?'viagens':'reembolsos'].find(i=>i.id===id); }
+
+function editarItem(id, type){
+  fecharModal('modal-view-overlay');
+  const item=getItem(id,type); if(!item) return;
+  editingId=id; editingType=type;
+  tempFiles={v:null,r:null};
+  resetForms();
+  document.getElementById('form-tipo-selector').style.display='none';
+  document.getElementById('form-viagem').style.display=type==='viagem'?'block':'none';
+  document.getElementById('form-reembolso').style.display=type==='reembolso'?'block':'none';
+  document.getElementById('modal-form-title').textContent=type==='viagem'?'Editar viagem':'Editar reembolso';
+
+  if(type==='viagem'){
+    document.getElementById('v-colaborador').value=item.colaborador||'';
+    document.getElementById('v-data').value=item.data||'';
+    document.getElementById('v-destino').value=item.destino||'';
+    document.getElementById('v-valor').value=item.valor||'';
+    document.getElementById('v-desc').value=item.desc||'';
+    document.getElementById('v-tipo').value=item.tipo||'';
+    document.getElementById('v-status').value=item.status||'pendente';
+    document.querySelectorAll('#v-tipo-grid .tipo-pill').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+item.tipo+"'")) b.classList.add('selected');
+    });
+    resetStatusRow('v',item.status||'pendente');
+    if(item.arquivo){
+      tempFiles.v=item.arquivo;
+      showFilePreview('v',{name:item.arquivo.name,type:item.arquivo.type,size:0},item.arquivo.data);
+    }
+  } else {
+    document.getElementById('r-colaborador').value=item.colaborador||'';
+    document.getElementById('r-data').value=item.data||'';
+    document.getElementById('r-depto').value=item.depto||'';
+    document.getElementById('r-valor').value=item.valor||'';
+    document.getElementById('r-desc').value=item.desc||'';
+    document.getElementById('r-tipo').value=item.tipo||'';
+    document.getElementById('r-pix').value=item.pix||'';
+    document.getElementById('r-banco').value=item.banco||'';
+    document.getElementById('r-agencia').value=item.agencia||'';
+    document.getElementById('r-status').value=item.status||'pendente';
+    document.querySelectorAll('#r-tipo-grid .tipo-pill').forEach(b=>{
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+item.tipo+"'")) b.classList.add('selected');
+    });
+    resetStatusRow('r',item.status||'pendente');
+    if(item.arquivo){
+      tempFiles.r=item.arquivo;
+      showFilePreview('r',{name:item.arquivo.name,type:item.arquivo.type,size:0},item.arquivo.data);
+    }
+  }
+  document.getElementById('modal-form-overlay').style.display='flex';
+}
+
+function deletarItem(id, type){
+  if(!confirm('Excluir este registro? Esta ação não pode ser desfeita.')) return;
+  if(type==='viagem') db.viagens=db.viagens.filter(i=>i.id!==id);
+  else db.reembolsos=db.reembolsos.filter(i=>i.id!==id);
+  toast('Registro excluído','warn');
+  renderList(type);
+  if(currentTab==='dash') renderDash();
+}
+
+// ─── VISUALIZAR ───────────────────────────────────────────────────────────────
+function verItem(id, type){
+  const item=getItem(id,type); if(!item) return;
+  viewingItem={item,type};
+  const isViagem=type==='viagem';
+  const lbl=isViagem?(TIPO_VIAGEM_LABELS[item.tipo]||item.tipo||'—'):(TIPO_REEMB_LABELS[item.tipo]||item.tipo||'—');
+  const stCls='st-'+item.status;
+
+  let html=`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:12px;background:${isViagem?'var(--or-l)':'var(--bl-l)'};border-radius:var(--rs);">
+      <div style="width:44px;height:44px;border-radius:10px;background:${isViagem?'var(--or)':'var(--bl)'};display:flex;align-items:center;justify-content:center;color:white;font-size:22px;flex-shrink:0;">
+        <i class="ti ti-${isViagem?'car':'receipt-refund'}"></i>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);">${isViagem?'Custo de Viagem':'Pedido de Reembolso'} · ${lbl}</div>
+        <div style="font-size:20px;font-weight:800;color:var(--bl);">${fmtMoney(item.valor)}</div>
+      </div>
+      <span class="status-badge ${stCls}" style="margin-left:auto;">${STATUS_LABELS[item.status]||item.status}</span>
+    </div>
+    <div class="view-grid view-section">
+      <div class="vf"><div class="vf-key">Colaborador</div><div class="vf-val">${item.colaborador||'—'}</div></div>
+      <div class="vf"><div class="vf-key">Data</div><div class="vf-val">${fmtDate(item.data)}</div></div>
+      ${isViagem?`<div class="vf"><div class="vf-key">Destino</div><div class="vf-val">${item.destino||'—'}</div></div>`:`<div class="vf"><div class="vf-key">Departamento</div><div class="vf-val">${item.depto||'—'}</div></div>`}
+      <div class="vf"><div class="vf-key">Tipo</div><div class="vf-val">${lbl}</div></div>
+      ${item.desc?`<div class="vf full"><div class="vf-key">Descrição</div><div class="vf-val">${item.desc}</div></div>`:''}
+    </div>`;
+
+  if(!isViagem&&(item.pix||item.banco||item.agencia)){
+    html+=`<div class="view-section"><h4>Dados para pagamento</h4>
+      <div class="view-grid">
+        ${item.pix?`<div class="vf full"><div class="vf-key">Chave PIX</div><div class="vf-val">${item.pix}</div></div>`:''}
+        ${item.banco?`<div class="vf"><div class="vf-key">Banco</div><div class="vf-val">${item.banco}</div></div>`:''}
+        ${item.agencia?`<div class="vf"><div class="vf-key">Agência / Conta</div><div class="vf-val">${item.agencia}</div></div>`:''}
+      </div></div>`;
+  }
+
+  if(item.arquivo){
+    const isImg=item.arquivo.type&&item.arquivo.type.startsWith('image/');
+    html+=`<div class="view-section"><h4>Comprovante / Nota fiscal</h4>
+      ${isImg?`<img src="${item.arquivo.data}" alt="comprovante" class="view-img">`
+        :`<div style="background:var(--bg2);border-radius:var(--rs);padding:14px;display:flex;align-items:center;gap:10px;">
+            <i class="ti ti-file-type-pdf" style="font-size:28px;color:var(--re);"></i>
+            <div><div style="font-size:13px;font-weight:700;">${item.arquivo.name}</div>
+            <a href="${item.arquivo.data}" download="${item.arquivo.name}" style="font-size:11px;color:var(--bl);">Baixar arquivo</a></div>
+          </div>`}
+    </div>`;
+  }
+
+  document.getElementById('modal-view-title').textContent=isViagem?'Detalhes da Viagem':'Detalhes do Reembolso';
+  document.getElementById('modal-view-content').innerHTML=html;
+  document.getElementById('btn-view-edit').setAttribute('onclick',`editarItem('${id}','${type}')`);
+  document.getElementById('modal-view-overlay').style.display='flex';
+}
+
+// ─── IMPRIMIR ITEM ────────────────────────────────────────────────────────────
+function imprimirItem(){
+  if(!viewingItem) return;
+  const {item, type}=viewingItem;
+  const isViagem=type==='viagem';
+  const lbl=isViagem?(TIPO_VIAGEM_LABELS[item.tipo]||item.tipo||'—'):(TIPO_REEMB_LABELS[item.tipo]||item.tipo||'—');
+  const stCores={pendente:'#d97706',aprovado:'#16a34a',rejeitado:'#dc2626',pago:'#15803d'};
+  const stCor=stCores[item.status]||'#555';
+  const stLbl=STATUS_LABELS[item.status]||item.status;
+  const now=new Date().toLocaleString('pt-BR');
+
+  let html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <title>PORTOEX — ${isViagem?'Custo de Viagem':'Reembolso'}</title>
+  <style>
+    *{font-family:Arial,sans-serif;font-size:11pt;box-sizing:border-box;}
+    @page{size:A4;margin:16mm;}
+    body{color:#111;}
+    .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #E8540A;padding-bottom:10px;margin-bottom:16px;}
+    .brand{font-size:22pt;font-weight:900;color:#E8540A;letter-spacing:2px;}
+    .brand span{color:#0D1F3C;}
+    .sub{font-size:9pt;color:#888;margin-top:2px;}
+    .info-right{text-align:right;font-size:9pt;color:#555;}
+    .tipo-badge{display:inline-block;background:${isViagem?'#fff3ee':'#e8edf8'};color:${isViagem?'#c0400a':'#0D1F3C'};padding:4px 12px;border-radius:20px;font-size:9pt;font-weight:700;margin-bottom:10px;}
+    .valor-box{background:#0D1F3C;color:white;border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+    .valor-num{font-size:22pt;font-weight:900;color:#E8540A;}
+    .st-badge{padding:4px 12px;border-radius:20px;font-size:9pt;font-weight:700;color:white;background:${stCor};}
+    h3{font-size:11pt;color:#0D1F3C;border-bottom:1.5px solid #E8540A;padding-bottom:4px;margin:14px 0 8px;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+    .field{background:#f4f6fa;border-radius:6px;padding:8px 10px;}
+    .field.full{grid-column:1/-1;}
+    .fk{font-size:8pt;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+    .fv{font-size:11pt;font-weight:700;}
+    .comp-img{width:100%;max-height:280px;object-fit:contain;border-radius:8px;border:1px solid #ddd;}
+    .footer{margin-top:20px;padding-top:10px;border-top:1px solid #ddd;display:flex;justify-content:space-between;font-size:8pt;color:#999;}
+    .sign-area{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
+    .sign-line{border-top:1px solid #888;padding-top:6px;font-size:9pt;color:#555;text-align:center;}
+  </style></head><body>
+  <div class="hdr">
+    <div>
+      <div class="brand">PORTO<span>EX</span></div>
+      <div class="sub">Logística · Despesas & Reembolsos</div>
+    </div>
+    <div class="info-right"><strong>${isViagem?'CUSTO DE VIAGEM':'PEDIDO DE REEMBOLSO'}</strong><br>${now}</div>
+  </div>
+
+  <span class="tipo-badge">${lbl}</span>
+
+  <div class="valor-box">
+    <div>
+      <div style="font-size:9pt;opacity:.6;text-transform:uppercase;letter-spacing:.5px;">${isViagem?'Valor da Despesa':'Valor do Reembolso'}</div>
+      <div class="valor-num">${fmtMoney(item.valor)}</div>
+    </div>
+    <span class="st-badge">${stLbl}</span>
+  </div>
+
+  <h3>Dados ${isViagem?'da Viagem':'do Pedido'}</h3>
+  <div class="grid">
+    <div class="field"><div class="fk">Colaborador</div><div class="fv">${item.colaborador||'—'}</div></div>
+    <div class="field"><div class="fk">Data</div><div class="fv">${fmtDate(item.data)}</div></div>
+    ${isViagem?`<div class="field"><div class="fk">Destino</div><div class="fv">${item.destino||'—'}</div></div>`:`<div class="field"><div class="fk">Departamento</div><div class="fv">${item.depto||'—'}</div></div>`}
+    <div class="field"><div class="fk">Tipo de Despesa</div><div class="fv">${lbl}</div></div>
+    ${item.desc?`<div class="field full"><div class="fk">Descrição / Observações</div><div class="fv">${item.desc}</div></div>`:''}
+  </div>`;
+
+  if(!isViagem&&(item.pix||item.banco||item.agencia)){
+    html+=`<h3>Dados para Pagamento</h3>
+    <div class="grid">
+      ${item.pix?`<div class="field full"><div class="fk">Chave PIX</div><div class="fv">${item.pix}</div></div>`:''}
+      ${item.banco?`<div class="field"><div class="fk">Banco</div><div class="fv">${item.banco}</div></div>`:''}
+      ${item.agencia?`<div class="field"><div class="fk">Agência / Conta</div><div class="fv">${item.agencia}</div></div>`:''}
+    </div>`;
+  }
+
+  if(item.arquivo){
+    const isImg=item.arquivo.type&&item.arquivo.type.startsWith('image/');
+    html+=`<h3>Comprovante / Nota Fiscal</h3>
+      ${isImg?`<img src="${item.arquivo.data}" alt="comprovante" class="comp-img">`
+        :`<p style="color:#555;">Arquivo: ${item.arquivo.name} (PDF — veja o arquivo original)</p>`}`;
+  }
+
+  html+=`<div class="sign-area">
+    <div class="sign-line">Solicitante: ${item.colaborador||'________________________'}</div>
+    <div class="sign-line">Aprovador: _________________________</div>
+  </div>
+  <div class="footer">
+    <span>PORTOEX Logística · Sistema de Despesas & Reembolsos</span>
+    <span>ID: ${item.id}</span>
+  </div>
+  <script>window.onload=function(){window.print()}<\/script>
+  </body></html>`;
+
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ─── RELATÓRIO COMPLETO ────────────────────────────────────────────────────────
+function exportarRelatorio(){
+  const tv=db.viagens.reduce((a,b)=>a+(+b.valor||0),0);
+  const tr=db.reembolsos.reduce((a,b)=>a+(+b.valor||0),0);
+  const now=new Date().toLocaleString('pt-BR');
+
+  const rowsV=db.viagens.map(item=>{
+    const lbl=TIPO_VIAGEM_LABELS[item.tipo]||item.tipo||'—';
+    const stCores={pendente:'#d97706',aprovado:'#16a34a',rejeitado:'#dc2626',pago:'#15803d'};
+    const stCor=stCores[item.status]||'#555';
+    return `<tr>
+      <td style="font-weight:700">${item.colaborador||'—'}</td>
+      <td>${fmtDate(item.data)}</td>
+      <td>${item.destino||'—'}</td>
+      <td>${lbl}</td>
+      <td>${item.desc||'—'}</td>
+      <td style="text-align:right;font-weight:700">${fmtMoney(item.valor)}</td>
+      <td><span style="background:${stCor};color:white;padding:2px 8px;border-radius:10px;font-size:9pt;font-weight:700;">${STATUS_LABELS[item.status]||item.status}</span></td>
+      ${item.arquivo&&item.arquivo.type.startsWith('image/')?`<td><img src="${item.arquivo.data}" style="width:50px;height:35px;object-fit:cover;border-radius:4px;"></td>`:'<td style="color:#aaa;font-size:9pt;">—</td>'}
+    </tr>`;
+  }).join('');
+
+  const rowsR=db.reembolsos.map(item=>{
+    const lbl=TIPO_REEMB_LABELS[item.tipo]||item.tipo||'—';
+    const stCores={pendente:'#d97706',aprovado:'#16a34a',rejeitado:'#dc2626',pago:'#15803d'};
+    const stCor=stCores[item.status]||'#555';
+    return `<tr>
+      <td style="font-weight:700">${item.colaborador||'—'}</td>
+      <td>${fmtDate(item.data)}</td>
+      <td>${item.depto||'—'}</td>
+      <td>${lbl}</td>
+      <td>${item.desc||'—'}</td>
+      <td>${item.pix||item.banco||'—'}</td>
+      <td style="text-align:right;font-weight:700">${fmtMoney(item.valor)}</td>
+      <td><span style="background:${stCor};color:white;padding:2px 8px;border-radius:10px;font-size:9pt;font-weight:700;">${STATUS_LABELS[item.status]||item.status}</span></td>
+      ${item.arquivo&&item.arquivo.type.startsWith('image/')?`<td><img src="${item.arquivo.data}" style="width:50px;height:35px;object-fit:cover;border-radius:4px;"></td>`:'<td style="color:#aaa;font-size:9pt;">—</td>'}
+    </tr>`;
+  }).join('');
+
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <title>PORTOEX — Relatório Geral</title>
+  <style>
+    *{font-family:Arial,sans-serif;font-size:10pt;box-sizing:border-box;}
+    @page{size:A4 landscape;margin:12mm;}
+    body{color:#111;}
+    .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #E8540A;padding-bottom:8px;margin-bottom:14px;}
+    .brand{font-size:20pt;font-weight:900;color:#E8540A;letter-spacing:2px;}
+    .brand span{color:#0D1F3C;}
+    .info{text-align:right;font-size:9pt;color:#555;}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#0D1F3C;border-radius:8px;padding:12px;margin-bottom:16px;color:white;}
+    .stat{text-align:center;}
+    .stat-v{font-size:16pt;font-weight:900;}
+    .stat-k{font-size:7pt;opacity:.6;text-transform:uppercase;margin-top:2px;}
+    h3{font-size:11pt;color:#0D1F3C;border-bottom:1.5px solid #E8540A;padding-bottom:3px;margin:14px 0 8px;}
+    table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:9pt;}
+    thead tr{background:#0D1F3C;color:white;}
+    th{padding:6px 8px;text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.3px;}
+    tbody tr:nth-child(even){background:#f7f7f7;}
+    td{padding:5px 8px;border-bottom:1px solid #eee;vertical-align:middle;}
+    .footer{margin-top:14px;padding-top:8px;border-top:1px solid #ccc;font-size:8pt;color:#999;display:flex;justify-content:space-between;}
+    .sign-area{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:16px;}
+    .sign-line{border-top:1px solid #888;padding-top:5px;font-size:9pt;color:#555;text-align:center;}
+  </style></head><body>
+  <div class="hdr">
+    <div><div class="brand">PORTO<span>EX</span></div><div style="font-size:9pt;color:#888;">Relatório Geral · Despesas & Reembolsos</div></div>
+    <div class="info"><strong>Emitido em:</strong> ${now}</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-v" style="color:#E8540A;">${db.viagens.length}</div><div class="stat-k">Viagens</div></div>
+    <div class="stat"><div class="stat-v" style="color:#E8540A;">${fmtMoney(tv)}</div><div class="stat-k">Total Viagens</div></div>
+    <div class="stat"><div class="stat-v">${db.reembolsos.length}</div><div class="stat-k">Reembolsos</div></div>
+    <div class="stat"><div class="stat-v" style="color:#4ade80;">${fmtMoney(tv+tr)}</div><div class="stat-k">Total Geral</div></div>
+  </div>
+
+  ${db.viagens.length?`
+  <h3>Custos de Viagem</h3>
+  <table>
+    <thead><tr><th>Colaborador</th><th>Data</th><th>Destino</th><th>Tipo</th><th>Descrição</th><th>Valor</th><th>Status</th><th>Comprov.</th></tr></thead>
+    <tbody>${rowsV}</tbody>
+    <tfoot><tr style="background:#f0f2f5;font-weight:700;">
+      <td colspan="5">SUBTOTAL VIAGENS</td>
+      <td style="text-align:right;color:#E8540A;">${fmtMoney(tv)}</td>
+      <td colspan="2"></td>
+    </tr></tfoot>
+  </table>`:''}
+
+  ${db.reembolsos.length?`
+  <h3>Pedidos de Reembolso</h3>
+  <table>
+    <thead><tr><th>Colaborador</th><th>Data</th><th>Depto.</th><th>Tipo</th><th>Descrição</th><th>PIX/Banco</th><th>Valor</th><th>Status</th><th>Comprov.</th></tr></thead>
+    <tbody>${rowsR}</tbody>
+    <tfoot><tr style="background:#f0f2f5;font-weight:700;">
+      <td colspan="6">SUBTOTAL REEMBOLSOS</td>
+      <td style="text-align:right;color:#0D1F3C;">${fmtMoney(tr)}</td>
+      <td colspan="2"></td>
+    </tr></tfoot>
+  </table>`:''}
+
+  <div class="sign-area">
+    <div class="sign-line">Elaborado por: _________________________</div>
+    <div class="sign-line">Aprovado por: _________________________</div>
+    <div class="sign-line">Financeiro: _________________________</div>
+  </div>
+  <div class="footer">
+    <span>PORTOEX Logística · Sistema de Despesas & Reembolsos</span>
+    <span>Total: ${fmtMoney(tv+tr)} · ${db.viagens.length+db.reembolsos.length} registros</span>
+  </div>
+  <script>window.onload=function(){window.print()}<\/script>
+  </body></html>`;
+
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ─── SALVAR / CARREGAR ARQUIVO ────────────────────────────────────────────────
+function salvarArquivo(){
+  if(!db.viagens.length && !db.reembolsos.length){
+    toast('Nenhum dado para salvar.','warn'); return;
+  }
+  const payload = {
+    versao: '1.0',
+    app: 'PORTOEX-Despesas',
+    exportado: new Date().toISOString(),
+    db: db
+  };
+  const json = JSON.stringify(payload);
+  const blob = new Blob([json], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dt = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `portoex-despesas-${dt}.pxd`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast(`Arquivo salvo! (${db.viagens.length} viagens, ${db.reembolsos.length} reembolsos)`,'ok');
+}
+
+function carregarArquivo(input){
+  const file = input.files[0];
+  if(!file){ return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const payload = JSON.parse(e.target.result);
+      // Aceita tanto formato com wrapper quanto db direto
+      const dados = payload.db || payload;
+      if(!dados.viagens || !dados.reembolsos){
+        toast('Arquivo inválido ou corrompido.','err'); return;
+      }
+      const totalAtual = db.viagens.length + db.reembolsos.length;
+      if(totalAtual > 0){
+        if(!confirm(`Carregar este arquivo irá substituir os ${totalAtual} registros atuais. Deseja continuar?`)){
+          input.value=''; return;
+        }
+      }
+      db = { viagens: dados.viagens, reembolsos: dados.reembolsos };
+      setTab('dash');
+      toast(`Carregado! ${db.viagens.length} viagens e ${db.reembolsos.length} reembolsos restaurados.`,'ok', 3500);
+    } catch(err){
+      toast('Erro ao ler arquivo: ' + err.message,'err');
+    }
+    input.value = '';
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+setTab('dash');
+renderDash();
+</script>
+</body>
+</html>
